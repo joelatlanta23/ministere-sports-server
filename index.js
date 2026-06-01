@@ -17,3 +17,10 @@ app.post('/chat', async (req, res) => {
 });
 
 app.listen(3000, () => console.log('Serveur démarré sur port 3000'));
+
+// Keep-alive ping
+setInterval(() => {
+  fetch('https://ministere-sports-server.onrender.com/ping').catch(() => {});
+}, 600000);
+
+app.get('/ping', (req, res) => res.json({ status: 'ok' }));
